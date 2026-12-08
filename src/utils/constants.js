@@ -1,5 +1,8 @@
-export const API_BASE_URL = '';
-export const WS_URL = 'ws://localhost:3001';
+// CV_API_SEAM: VITE_API_URL points all fetch() calls at the CodeValid mock server in test runs.
+// Default '' keeps the Vite dev-server proxy working in local development.
+export const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+// CV_WS_SEAM: VITE_WS_URL redirects WebSocket to the mock server in test runs.
+export const WS_URL = import.meta.env.VITE_WS_URL ?? 'ws://localhost:3001';
 
 export const TIME_RANGES = [
   { label: '1H', value: 1, description: 'Last 1 Hour' },

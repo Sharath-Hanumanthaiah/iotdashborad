@@ -1,0 +1,21 @@
+# Dependencies — reinstalled inside image
+node_modules/
+
+# Vite build output
+dist/
+
+# pnpm lockfile — this repo uses npm (package-lock.json)
+pnpm-lock.yaml
+
+# Playwright and test output
+test-results/
+playwright-report/
+.codevalid/ui/recording/
+.codevalid/ui/run-results/
+
+# Editor / OS artefacts
+.DS_Store
+*.swp
+*.swo
+.env.local
+.env.*.local

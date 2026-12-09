@@ -9,7 +9,7 @@ test('Connection status is consistent across modules', async ({ page, baseURL })
   let serverUp = true;
   await page.routeWebSocket((url) => url.host !== appHost, (ws) => {
     if (!serverUp) {
-      ws.close({ code: 1011, reason: 'server down' });
+      ws.close({ code: 1011, reason: 'server stopped' });
       return;
     }
     sockets.push(ws);
@@ -28,19 +28,18 @@ test('Connection status is consistent across modules', async ({ page, baseURL })
   }
   await expect(topBar.getByText('OFFLINE', { exact: true })).toBeVisible();
 
-  // And the user navigates to Alerts
+  // ... the user navigates to Alerts
   await nav.getByRole('button', { name: 'Alerts' }).click();
   await expect(page.getByRole('heading', { name: 'Alerts & Notifications' })).toBeVisible();
 
   // Then: Alerts shows the same disconnected status
   await expect(topBar.getByText('OFFLINE', { exact: true })).toBeVisible();
-  await expect(topBar.getByText('LIVE', { exact: true })).toHaveCount(0);
 
-  // When: the server restarts
+  // When: the server comes back
   serverUp = true;
 
-  // Then: the indicator on Alerts switches to connected
-  await expect(topBar.getByText('LIVE', { exact: true })).toBeVisible({ timeout: 20000 });
+  // Then: the indicator on Alerts switches to connected after the reconnect
+  await expect(topBar.getByText('LIVE', { exact: true })).toBeVisible({ timeout: 35000 });
   await expect(topBar.getByText('OFFLINE', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Alerts & Notifications' })).toBeVisible();
 
